@@ -1,0 +1,13 @@
+const express = require("express");
+const DeezerController = require("../controllers/deezerController");
+
+const router = express.Router();
+
+router.get("/search", DeezerController.searchArtists);
+router.get("/artist/:id/top", DeezerController.getArtistTopTracks);
+
+// Nuevos endpoints de géneros
+router.get("/genres", DeezerController.getGenres);
+router.get("/genre/:id/artists", DeezerController.getGenreArtists);
+
+module.exports = router;
