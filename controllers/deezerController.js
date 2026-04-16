@@ -94,6 +94,26 @@ const DeezerController = {
       return res.status(500).json({ message: "Error interno del servidor" });
     }
   },
+
+  async getArtistById(req, res) {
+    try {
+      const { id } = req.params;
+      const url = `${DEEZER_BASE_URL}/artist/${id}`;
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        return res
+          .status(502)
+          .json({ message: "Error al conectar con Deezer" });
+      }
+
+      const data = await response.json();
+      return res.status(200).json(data);
+    } catch (error) {
+      console.error("Error en getArtistById:", error.message);
+      return res.status(500).json({ message: "Error interno del servidor" });
+    }
+  },
 };
 
 module.exports = DeezerController;
