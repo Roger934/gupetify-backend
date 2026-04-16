@@ -2,17 +2,31 @@ const db = require("../config/db");
 
 const PlaylistModel = {
   async findByUserId(userId) {
-    const [rows] = await db.execute(
+    // Primero obtenemos las playlists
+    const [playlists] = await db.execute(
       `SELECT p.id, p.name, p.description, p.created_at,
-              COUNT(ps.id) AS song_count
-       FROM playlists p
-       LEFT JOIN playlist_songs ps ON ps.playlist_id = p.id
-       WHERE p.user_id = ?
-       GROUP BY p.id
-       ORDER BY p.created_at DESC`,
+            COUNT(ps.id) AS song_count
+     FROM playlists p
+     LEFT JOIN playlist_songs ps ON ps.playlist_id = p.id
+     WHERE p.user_id = ?
+     GROUP BY p.id
+     ORDER BY p.created_at DESC`,
       [userId],
     );
-    return rows;
+
+    // Para cada playlist obtenemos las primeras 4 portadas
+    for (const playlist of playlists) {
+      const [covers] = await db.execute(
+        `SELECT cover_url FROM playlist_songs
+       WHERE playlist_id = ?
+       ORDER BY added_at ASC
+       LIMIT 4`,
+        [playlist.id],
+      );
+      playlist.covers = covers.map((c) => c.cover_url);
+    }
+
+    return playlists;
   },
 
   async findById(id) {
