@@ -11,5 +11,6 @@ router.get("/genres", DeezerController.getGenres);
 router.get("/genre/:id/artists", DeezerController.getGenreArtists);
 
 router.get("/artist/:id", DeezerController.getArtistById);
+router.get("/artist/:id/related", DeezerController.getRelatedArtists);
 
 module.exports = router;
