@@ -134,6 +134,26 @@ const DeezerController = {
       return res.status(500).json({ message: "Error interno del servidor" });
     }
   },
+
+  async getTrackPreview(req, res) {
+    try {
+      const { id } = req.params;
+      const url = `${DEEZER_BASE_URL}/track/${id}`;
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        return res
+          .status(502)
+          .json({ message: "Error al conectar con Deezer" });
+      }
+
+      const data = await response.json();
+      return res.status(200).json({ preview: data.preview });
+    } catch (error) {
+      console.error("Error en getTrackPreview:", error.message);
+      return res.status(500).json({ message: "Error interno del servidor" });
+    }
+  },
 };
 
 module.exports = DeezerController;
